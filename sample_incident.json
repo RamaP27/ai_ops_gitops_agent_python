@@ -1,0 +1,24 @@
+{
+  "incident_id": "INC-2026-075",
+  "summary": "Production deployment failing; customer requests timing out",
+  "namespace": "production",
+  "workload": "checkout-api",
+  "symptoms": [
+    "3 workloads unhealthy",
+    "customer request timeouts",
+    "deployment readiness below expected threshold"
+  ],
+  "recent_change": "AI operations agent changed deployment configuration last night; possible GitOps drift",
+  "logs": [
+    "Readiness probe failed",
+    "Upstream request timeout",
+    "GitOps controller reports live state differs from desired state"
+  ],
+  "metrics": {
+    "http_5xx_rate": 0.18,
+    "p95_latency_ms": 4200,
+    "available_replicas": 1,
+    "desired_replicas": 3
+  },
+  "git_revision": "abc1234"
+}
