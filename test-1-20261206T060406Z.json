@@ -1,0 +1,30 @@
+{
+  "incident_id": "test-1",
+  "created_at": "20261206T060406Z",
+  "status": "PENDING_HUMAN_REVIEW",
+  "remediation": {
+    "diagnosis": [
+      "Possible live-cluster / Git desired-state drift.",
+      "Customer-facing availability or latency degradation."
+    ],
+    "risk": "high",
+    "change": "Reconcile the workload to the reviewed Git desired state.",
+    "not_permitted": [
+      "direct kubectl patch",
+      "delete production resources",
+      "unreviewed merge"
+    ],
+    "validation": [
+      "Compare live and Git manifests",
+      "Run policy checks",
+      "Deploy to staging or canary",
+      "Check readiness, error rate, latency and customer success rate"
+    ]
+  },
+  "instructions": [
+    "Review the proposed change against desired state in Git.",
+    "Validate in staging and/or canary.",
+    "Merge only through the approved GitOps workflow.",
+    "Verify service-level indicators after reconciliation."
+  ]
+}
